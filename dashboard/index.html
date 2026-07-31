@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bioinfo Skill Examiner</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">BIOINFORMATICS AGENT EVALUATION</p>
+          <h1>Bioinfo Skill Examiner</h1>
+        </div>
+        <label class="import-button" for="report-file">载入评测结果<input id="report-file" type="file" accept="application/json" /></label>
+      </header>
+
+      <section class="summary-grid" aria-label="评测概览">
+        <article class="metric"><span>回归案例</span><strong id="case-count">3</strong><small>当前金标准集</small></article>
+        <article class="metric"><span>行为判定</span><strong id="pass-count">3/3</strong><small>正确处理对应题目</small></article>
+        <article class="metric"><span>平均质量分</span><strong id="mean-score">73</strong><small>输出证据与科学边界</small></article>
+        <article class="metric accent"><span>当前状态</span><strong id="suite-state">通过</strong><small>回归基线稳定</small></article>
+      </section>
+
+      <section class="workspace">
+        <aside class="case-list" aria-label="案例列表">
+          <div class="section-heading"><h2>考试案例</h2><span id="case-badge">3</span></div>
+          <div id="case-items"></div>
+        </aside>
+
+        <section class="detail-panel" aria-live="polite">
+          <div class="detail-heading">
+            <div>
+              <p id="detail-kind" class="eyebrow">REFERENCE CASE</p>
+              <h2 id="detail-title">正常单核 RNA-seq 课程式分析</h2>
+            </div>
+            <div id="verdict" class="verdict pass">PASS</div>
+          </div>
+
+          <div class="score-strip">
+            <div><span>分析质量分</span><strong id="detail-score">100</strong><small>/100</small></div>
+            <div class="bar" aria-label="质量分"><span id="score-fill"></span></div>
+            <p id="detail-grade">等级 A</p>
+          </div>
+
+          <div class="detail-grid">
+            <article class="panel">
+              <h3>题目判定</h3>
+              <p id="detail-reason"></p>
+              <dl>
+                <div><dt>数据类型</dt><dd id="detail-type"></dd></div>
+                <div><dt>正式主线</dt><dd id="detail-mainline"></dd></div>
+              </dl>
+            </article>
+            <article class="panel">
+              <h3>分项得分</h3>
+              <div id="dimension-list" class="dimension-list"></div>
+            </article>
+          </div>
+
+          <article class="panel evidence-panel">
+            <div class="section-heading"><h3>关键证据</h3><span id="finding-count">0 项</span></div>
+            <ul id="finding-list" class="finding-list"></ul>
+          </article>
+        </section>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>

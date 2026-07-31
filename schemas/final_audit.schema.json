@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Final delivery audit row",
+  "type": "object",
+  "required": ["course_folder", "step_status", "was_run", "input_source", "validation_result", "contamination_check", "limitations"],
+  "properties": {
+    "course_folder": {"type": "string", "minLength": 1},
+    "step_status": {"type": "string", "minLength": 1},
+    "was_run": {"enum": ["yes", "no"]},
+    "input_source": {"type": "string", "minLength": 1},
+    "main_outputs": {"type": "string"},
+    "validation_result": {"type": "string", "minLength": 1},
+    "contamination_check": {"type": "string", "minLength": 1},
+    "readability_check": {"type": "string"},
+    "limitations": {"type": "string", "minLength": 1},
+    "next_action": {"type": "string"}
+  },
+  "additionalProperties": true
+}

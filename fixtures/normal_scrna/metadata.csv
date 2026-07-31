@@ -1,0 +1,5 @@
+sample_id,condition,organism,assay
+Control_1,Control,Homo sapiens,snRNA-seq
+Control_2,Control,Homo sapiens,snRNA-seq
+AKI_1,AKI,Homo sapiens,snRNA-seq
+AKI_2,AKI,Homo sapiens,snRNA-seq

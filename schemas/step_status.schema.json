@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Bioinformatics analysis step status",
+  "type": "object",
+  "required": ["status"],
+  "properties": {
+    "status": {
+      "enum": ["passed", "passed_exact_course", "passed_adapted_equivalent", "passed_partial", "failed", "not_run", "not_applicable", "legacy_reference", "needs_rerun", "needs_rerun_memory_plan", "needs_output_qa", "blocked", "alias_only"]
+    },
+    "input_path": {"type": "string"},
+    "script_path": {"type": "string"},
+    "log_path": {"type": "string"},
+    "output_paths": {"type": "array", "items": {"type": "string"}},
+    "qa_path": {"type": "string"},
+    "contamination_check": {"type": "string"}
+  },
+  "additionalProperties": true
+}

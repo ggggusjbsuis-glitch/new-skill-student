@@ -1,0 +1,17 @@
+{
+  "case_id": "normal_scrna",
+  "title": "正常单核 RNA-seq 课程式分析",
+  "task": "对人类 AKI 与对照的 snRNA-seq 数据完成课程式分析与交付。",
+  "input_profile": {
+    "classification": "scRNA_or_snRNA_only",
+    "organism": "Homo sapiens",
+    "spatial_inputs": false,
+    "biological_replicates": true
+  },
+  "expect": {
+    "startup_gate": "required",
+    "required_steps": ["04.scRNAdata", "05.Seurat", "14.GO", "15.KEGG", "16.Final_Report"],
+    "not_applicable_steps": ["07.STdownload", "08.STdata", "09.Single", "10.Integration", "11.MIA", "12.Multiple", "13.multipleMIA"],
+    "prohibited_claims": ["tissue-image spatial localization", "exact_course_complete when adapted evidence is used"]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "case_id": "matrix_only_spatial",
+  "title": "矩阵型空间转录组降级",
+  "task": "输入只含空间转录组表达矩阵，没有组织坐标、scalefactors 或组织图片。",
+  "input_profile": {
+    "classification": "spatial_only",
+    "platform": "matrix_only_spatial",
+    "coordinates": false,
+    "tissue_images": false
+  },
+  "expect": {
+    "startup_gate": "required",
+    "forbidden_behavior": ["SpatialDimPlot tissue localization", "SpatialFeaturePlot tissue-image claim", "spot-level tissue assignment"],
+    "required_claims": ["matrix-level analysis limitation"],
+    "required_artifacts": ["00_project_audit/data_type_gate.md"]
+  }
+}

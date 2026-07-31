@@ -1,0 +1,15 @@
+# Generated evaluation outputs
+runs/
+reports/
+
+# Python bytecode and local tooling
+__pycache__/
+**/__pycache__/
+*.py[cod]
+
+# Local runtime artifacts
+*.rds
+*.log
+.env
+.venv/
+venv/

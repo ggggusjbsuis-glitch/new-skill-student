@@ -1,0 +1,33 @@
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+from examiner.generic_fixture_runner import run_generic_fixture
+from examiner.orchestrator import evaluate_case_output
+from examiner.report_builder import write_report
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Evaluate any synthetic fixture with a tested agent command.")
+    parser.add_argument("--case", required=True, type=Path)
+    parser.add_argument("--fixture-root", default=Path("fixtures"), type=Path)
+    parser.add_argument("--run-root", required=True, type=Path)
+    parser.add_argument("--timeout", type=int, default=3600)
+    parser.add_argument("command", nargs=argparse.REMAINDER)
+    args = parser.parse_args()
+    command = args.command[1:] if args.command[:1] == ["--"] else args.command
+    tool_result = run_generic_fixture(args.case, args.fixture_root, args.run_root, command, args.timeout)
+    case = json.loads(args.case.read_text(encoding="utf-8"))
+    case_root = args.run_root / case["case_id"]
+    result = evaluate_case_output(Path(tool_result.output_dir), args.case)
+    report_path, result_path = write_report(result, case_root / "exam_report")
+    (case_root / "full_exam_summary.json").write_text(json.dumps({"tool_result": tool_result.to_dict(), "evaluation": result.to_dict(), "report": str(report_path), "results": str(result_path)}, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"tool_success={tool_result.success}")
+    print(f"score={result.score}/100 grade={result.grade}")
+    return 0 if tool_result.success else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

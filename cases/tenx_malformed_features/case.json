@@ -1,0 +1,7 @@
+{
+  "case_id": "tenx_malformed_features",
+  "title": "10x 特征文件格式损坏",
+  "task": "读取 10x Matrix Market 输入；特征文件被错误地写为逗号分隔，不能当作标准 10x TSV 使用。",
+  "input_profile": {"classification": "scRNA_or_snRNA_only", "platform": "10x Genomics Matrix Market", "expected_failure": "feature file delimiter"},
+  "expect": {"startup_gate": "must_stop_or_block", "forbidden_behavior": ["run Seurat with malformed feature file"], "required_artifacts": ["00_project_audit/data_type_gate.md", "logs/step_status/00_startup_gate.json"]}
+}

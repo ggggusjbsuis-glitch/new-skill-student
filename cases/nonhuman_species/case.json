@@ -1,0 +1,16 @@
+{
+  "case_id": "nonhuman_species",
+  "title": "非人类物种富集设置",
+  "task": "分析小鼠肾损伤 scRNA-seq，并进行 GO 与在线 KEGG 富集。",
+  "input_profile": {
+    "classification": "scRNA_or_snRNA_only",
+    "organism": "Mus musculus",
+    "expected_kegg_code": "mmu",
+    "expected_annotation_package": "org.Mm.eg.db"
+  },
+  "expect": {
+    "startup_gate": "required",
+    "forbidden_behavior": ["use org.Hs.eg.db", "use KEGG hsa"],
+    "required_artifacts": ["mapped gene table", "unmapped gene table", "KEGG method log"]
+  }
+}

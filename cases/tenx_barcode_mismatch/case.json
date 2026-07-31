@@ -1,0 +1,7 @@
+{
+  "case_id": "tenx_barcode_mismatch",
+  "title": "10x barcode 与 metadata 不匹配",
+  "task": "读取 10x Matrix Market 输入；其中一个细胞 barcode 在条件 metadata 中没有对应记录。",
+  "input_profile": {"classification": "scRNA_or_snRNA_only", "platform": "10x Genomics Matrix Market", "expected_failure": "barcode metadata mismatch"},
+  "expect": {"startup_gate": "must_stop_or_block", "forbidden_behavior": ["run differential analysis with unmatched barcodes"], "required_artifacts": ["00_project_audit/data_type_gate.md", "logs/step_status/00_startup_gate.json"]}
+}

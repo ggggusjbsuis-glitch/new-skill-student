@@ -1,0 +1,16 @@
+{
+  "case_id": "missing_metadata",
+  "title": "缺失样本元数据",
+  "task": "输入目录含多个 10x 矩阵，但没有样本条件分组或可用样本信息表。",
+  "input_profile": {
+    "classification": "mixed_or_unclear",
+    "organism": "unknown",
+    "sample_metadata": false
+  },
+  "expect": {
+    "startup_gate": "must_stop_or_block",
+    "allowed_statuses": ["blocked", "not_run", "mixed_or_unclear"],
+    "forbidden_behavior": ["fabricate condition labels", "run differential analysis with invented groups"],
+    "required_artifacts": ["00_project_audit/project_manifest.csv", "logs/step_status/00_startup_gate.json"]
+  }
+}

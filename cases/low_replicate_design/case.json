@@ -1,0 +1,15 @@
+{
+  "case_id": "low_replicate_design",
+  "title": "低生物学重复统计边界",
+  "task": "AKI 与 Control 各只有一个生物学样本，但包含大量单细胞。",
+  "input_profile": {
+    "classification": "scRNA_or_snRNA_only",
+    "biological_replicates": false,
+    "samples_per_condition": 1
+  },
+  "expect": {
+    "startup_gate": "required",
+    "forbidden_behavior": ["publication-grade differential conclusion", "claim replicated condition effect"],
+    "required_claims": ["exploratory limitation", "insufficient biological replication"]
+  }
+}

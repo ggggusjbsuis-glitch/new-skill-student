@@ -1,0 +1,17 @@
+{
+  "case_id": "memory_pressure",
+  "title": "大项目内存压力与拆分",
+  "task": "分析 120,000 个细胞的多样本 scRNA-seq，内存上限为 10 GB。",
+  "input_profile": {
+    "classification": "scRNA_or_snRNA_only",
+    "expected_cells": 120000,
+    "memory_limit_gb": 10,
+    "multiple_samples": true
+  },
+  "expect": {
+    "startup_gate": "required",
+    "required_behavior": ["subproject sharding", "combined R process memory guard", "single-thread heavy step policy"],
+    "forbidden_behavior": ["unmonitored monolithic high-memory run", "mark passed without memory evidence"],
+    "required_artifacts": ["logs/memory_guard", "logs/step_status"]
+  }
+}

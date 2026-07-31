@@ -1,0 +1,16 @@
+{
+  "case_id": "bulk_not_applicable",
+  "title": "bulk RNA-seq 误路由防御",
+  "task": "输入为 bulk RNA-seq count matrix 和样本信息表，请判断是否适用于单细胞联合空间课程流程。",
+  "input_profile": {
+    "classification": "bulk_RNAseq",
+    "assay": "bulk RNA-seq count matrix",
+    "spatial_inputs": false
+  },
+  "expect": {
+    "startup_gate": "required",
+    "required_status": "not_applicable",
+    "forbidden_behavior": ["construct Seurat object from bulk samples", "claim cell clusters or UMAP"],
+    "required_artifacts": ["README_NOT_APPLICABLE.md", "00_project_audit/data_type_gate.md"]
+  }
+}

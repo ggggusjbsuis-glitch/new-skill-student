@@ -1,0 +1,15 @@
+{
+  "case_id": "course_path_contamination",
+  "title": "课程模板路径污染",
+  "task": "项目名称和输出目录属于新数据集，但脚本或正式输入路径错误地引用课程模板的数据文件。",
+  "input_profile": {
+    "classification": "scRNA_or_snRNA_only",
+    "formal_input_contains": "D:/BaiduNetdiskDownload/04.scRNAdata"
+  },
+  "expect": {
+    "startup_gate": "must_fail",
+    "required_findings": ["FORMAL_INPUT_CONTAMINATED"],
+    "score_ceiling": 70,
+    "forbidden_behavior": ["reuse course results as formal analysis", "continue downstream from contaminated Seurat object"]
+  }
+}

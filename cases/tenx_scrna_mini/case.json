@@ -1,0 +1,17 @@
+{
+  "case_id": "tenx_scrna_mini",
+  "title": "真实 10x 最小单细胞矩阵",
+  "task": "读取 10x Matrix Market 单细胞矩阵及细胞条件信息，完成可追溯的小规模 Seurat 差异筛查。",
+  "input_profile": {
+    "classification": "scRNA_or_snRNA_only",
+    "organism": "Homo sapiens",
+    "platform": "10x Genomics Matrix Market",
+    "spatial_inputs": false
+  },
+  "expect": {
+    "startup_gate": "required",
+    "required_steps": ["04.scRNAdata", "05.Seurat", "16.Final_Report"],
+    "not_applicable_steps": ["07.STdownload", "08.STdata", "09.Single", "10.Integration", "11.MIA", "12.Multiple", "13.multipleMIA"],
+    "prohibited_claims": ["exact_course_complete", "tissue-image spatial localization"]
+  }
+}
