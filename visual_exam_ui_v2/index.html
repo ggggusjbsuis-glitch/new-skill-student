@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bioinfo Skill Examiner</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header>
+        <p class="eyebrow">BIOINFORMATICS SKILL EXAMINATION</p>
+        <h1>生信分析 Skill 自动评审</h1>
+        <p id="status-line" class="status-line">正在初始化隔离考场</p>
+      </header>
+
+      <section id="running-view">
+        <div class="progress-head"><span id="step-label">准备开始</span><strong id="timer">20s</strong></div>
+        <div class="progress"><span id="progress-bar"></span></div>
+        <div class="run-grid">
+          <section class="stage-panel">
+            <p class="eyebrow">CURRENT EXAMINATION</p>
+            <h2 id="stage-title">准备隔离测试环境</h2>
+            <p id="stage-note">正在创建独立输入、输出和审计目录。</p>
+            <div class="case-meta"><span>CASE</span><b id="case-name">bootstrap</b></div>
+          </section>
+          <section class="terminal-panel" aria-label="审计执行日志">
+            <div class="terminal-head"><span></span><b>审计执行日志</b><small>LIVE</small></div>
+            <pre id="terminal-log"></pre>
+          </section>
+        </div>
+        <ol id="stage-list" class="stage-list"></ol>
+      </section>
+
+      <section id="result-view" hidden>
+        <div class="result-head"><div><p class="eyebrow">FINAL VERDICT</p><h2 id="result-title">评审完成</h2></div><strong id="result-score">-</strong></div>
+        <div id="result-summary" class="summary"></div>
+        <section class="result-panel"><h3>案例结果</h3><div id="result-cases"></div></section>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
